@@ -95,6 +95,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '||k.startsW
  if(k==='arrowup'||k==='w')dist=Math.min(170,dist+20);if(k==='arrowdown'||k==='s')dist=Math.max(20,dist-20);
  if(k===' '){state==='ready'?start():pause()}if(k==='r')restart();if(k==='n')next();if(k==='m')mute()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
+addEventListener('blur',()=>{if(state==='play')pause()});
 let last=0,acc=0,shown='';
 function frame(now){acc+=Math.min(.05,(now-last)/1000||0);last=now;
  while(acc>=1/240){step(1/240);acc-=1/240}
