@@ -22,4 +22,4 @@ Open `index.html` in a modern browser, or serve the project directory with any s
 4. **Switchback** tests careful platform-to-platform navigation.
 5. **Skyline Sprint** combines a countdown, switch, gate, and moving hazard.
 
-Progress and current score are shown above the board. Best score is stored locally on the device.
+Progress and current score are shown above the board. Overall and per-level best scores are stored locally on the device.
