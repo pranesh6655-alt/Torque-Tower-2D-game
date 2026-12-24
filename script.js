@@ -14,6 +14,7 @@ const LEVELS=[
   tips:['The switch opens the gate for only 12 seconds.','Dodge the sliding orb.']}
 ];
 let lv=0,L,ball,state='ready',forces,clock,gateT,score=0,total=0,sel=0,dist=100,t=0,rest=0,msg='',muted=false,ac,marks=[];
+try{muted=localStorage.getItem('torqueTowerMuted')==='true'}catch(error){console.warn('Could not load sound preference:',error)}
 function beep(f,d=.1,type='sine'){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
  const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.12,ac.currentTime);
  v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
@@ -83,7 +84,7 @@ function start(){if(state==='victory'){total=0;load(0)}if(state==='ready'){state
 function pause(){if(state==='play'){state='pause';$('announcer').textContent='Game paused.'}else if(state==='pause'){state='play';$('announcer').textContent='Game resumed.'}ui()}
 function restart(){if(state==='win'||state==='victory')total-=score;load(lv);start()}
 function next(){if(state==='win'){load(lv+1);start()}}
-function mute(){muted=!muted;ui()}
+function mute(){muted=!muted;try{localStorage.setItem('torqueTowerMuted',String(muted))}catch(error){console.warn('Could not save sound preference:',error)}ui()}
 const acts={start,pause,restart,next,mute};for(const k in acts)$(k).onclick=e=>{acts[k]();e.target.blur()};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*800/r.height;
  let best=null;L.plats.forEach((p,i)=>{const c=Math.cos(p.a),n=Math.sin(p.a),s=(x-p.x)*c+(y-p.y)*n,o=Math.abs((y-p.y)*c-(x-p.x)*n);
