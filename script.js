@@ -30,8 +30,8 @@ const ends=p=>{const c=Math.cos(p.a)*p.h,s=Math.sin(p.a)*p.h;return[p.x-c,p.y-s,
 function hit(x1,y1,x2,y2,th,p){const dx=x2-x1,dy=y2-y1;
  const u=Math.max(0,Math.min(1,((ball.x-x1)*dx+(ball.y-y1)*dy)/(dx*dx+dy*dy)));
  const cx=x1+u*dx,cy=y1+u*dy;circle(cx,cy,th,p?-p.w*(cy-p.y):0,p?p.w*(cx-p.x):0)}
-function circle(cx,cy,r,sx,sy){let nx=ball.x-cx,ny=ball.y-cy,d=Math.hypot(nx,ny),min=ball.r+r;if(d>=min||!d)return;
- nx/=d;ny/=d;ball.x=cx+nx*min;ball.y=cy+ny*min;
+function circle(cx,cy,r,sx,sy){let nx=ball.x-cx,ny=ball.y-cy,d=Math.hypot(nx,ny),min=ball.r+r;if(d>=min)return;
+ if(!d){nx=1;ny=0}else{nx/=d;ny/=d}ball.x=cx+nx*min;ball.y=cy+ny*min;
  const vn=(ball.vx-sx)*nx+(ball.vy-sy)*ny;if(vn<0){const e=vn<-90?1.3:1;ball.vx-=e*vn*nx;ball.vy-=e*vn*ny;if(vn<-150)beep(150,.05)}}
 const moverX=()=>L.mover.x+L.mover.amp*Math.sin(t*1.6);
 function step(dt){if(state!=='play')return;t+=dt;
