@@ -11,7 +11,10 @@ const LEVELS=[
  {name:'Master Tower',forces:14,time:60,ball:[100,90],goal:[470,755],plats:[P(200,180,140),P(400,350,140),P(220,520,140)],
   walls:[[300,630,420,710],[600,630,520,710]],gate:[420,710,520,710],sw:{p:1,s:90,hold:12},
   mover:{x:170,y:435,amp:80,r:18},
-  tips:['The switch opens the gate for only 12 seconds.','Dodge the sliding orb.']}
+  tips:['The switch opens the gate for only 12 seconds.','Dodge the sliding orb.']},
+ {name:'Switchback',forces:12,time:0,ball:[90,95],goal:[510,745],plats:[P(210,200,150),P(405,405,150),P(190,610,150)],
+  walls:[[0,350,115,350],[485,555,600,555]],
+  tips:['Use all three platforms to cross the tower.','A short push can be safer than a long one.']}
 ];
 let lv=0,L,ball,state='ready',forces,clock,gateT,score=0,total=0,best=0,sel=0,dist=100,t=0,rest=0,msg='',muted=false,ac,marks=[];
 try{muted=localStorage.getItem('torqueTowerMuted')==='true'}catch(error){console.warn('Could not load sound preference:',error)}
