@@ -28,7 +28,7 @@ function push(i,s){const p=L.plats[i];if(state!=='play'||!p)return false;
  forces--;sel=i;p.w+=s*.012;marks.push({i,s,life:.5});beep(220+Math.abs(s)*3,.12,'triangle');ui();return true}
 const ends=p=>{const c=Math.cos(p.a)*p.h,s=Math.sin(p.a)*p.h;return[p.x-c,p.y-s,p.x+c,p.y+s]};
 function hit(x1,y1,x2,y2,th,p){const dx=x2-x1,dy=y2-y1;
- const u=Math.max(0,Math.min(1,((ball.x-x1)*dx+(ball.y-y1)*dy)/(dx*dx+dy*dy)));
+ const lengthSq=dx*dx+dy*dy,u=lengthSq?Math.max(0,Math.min(1,((ball.x-x1)*dx+(ball.y-y1)*dy)/lengthSq)):0;
  const cx=x1+u*dx,cy=y1+u*dy;circle(cx,cy,th,p?-p.w*(cy-p.y):0,p?p.w*(cx-p.x):0)}
 function circle(cx,cy,r,sx,sy){let nx=ball.x-cx,ny=ball.y-cy,d=Math.hypot(nx,ny),min=ball.r+r;if(d>=min)return;
  if(!d){nx=1;ny=0}else{nx/=d;ny/=d}ball.x=cx+nx*min;ball.y=cy+ny*min;
