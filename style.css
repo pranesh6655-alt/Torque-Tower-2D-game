@@ -5,6 +5,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;text-align:center}
 main{max-width:600px;margin:auto;padding:8px}h1{font-size:22px;margin:2px}
 #hud,#bar{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 0;font-weight:700}
+#touch-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
 button{font:inherit;min-height:42px;padding:6px 14px;border:2px solid #7c5cff;border-radius:10px;background:var(--btn);color:var(--ink)}
 button:disabled{opacity:.4}
 button:hover:not(:disabled){background:#ece8ff}

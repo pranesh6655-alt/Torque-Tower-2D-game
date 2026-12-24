@@ -89,6 +89,13 @@ function next(){if(state==='win'){load(lv+1);start()}}
 function mute(){muted=!muted;try{localStorage.setItem('torqueTowerMuted',String(muted))}catch(error){console.warn('Could not save sound preference:',error)}ui()}
 function theme(){const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,next=dark?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('torqueTowerTheme',next)}catch(error){console.warn('Could not save theme preference:',error)}$('theme').textContent=next==='dark'?'Light theme':'Dark theme'}
 const acts={start,pause,restart,next,mute,theme};for(const k in acts)$(k).onclick=e=>{acts[k]();e.target.blur()};
+document.querySelectorAll('#touch-controls [data-action]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.action==='left')push(sel,-dist);
+ if(b.dataset.action==='right')push(sel,dist);
+ if(b.dataset.action==='farther')dist=Math.min(170,dist+20);
+ if(b.dataset.action==='closer')dist=Math.max(20,dist-20);
+ b.blur()
+});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*800/r.height;
  let best=null;L.plats.forEach((p,i)=>{const c=Math.cos(p.a),n=Math.sin(p.a),s=(x-p.x)*c+(y-p.y)*n,o=Math.abs((y-p.y)*c-(x-p.x)*n);
   if(Math.abs(s)<=p.h+20&&o<50&&(!best||o<best.o))best={i,s,o}});
