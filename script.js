@@ -105,7 +105,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '||k.startsW
  if('123'.includes(k)&&L.plats[k-1])sel=k-1;
  if(k==='arrowleft'||k==='a')push(sel,-dist);if(k==='arrowright'||k==='d')push(sel,dist);
  if(k==='arrowup'||k==='w')dist=Math.min(170,dist+20);if(k==='arrowdown'||k==='s')dist=Math.max(20,dist-20);
- if(k===' '){state==='ready'?start():pause()}if(k==='r')restart();if(k==='n')next();if(k==='m')mute()});
+ if(k===' '||k==='escape'){state==='ready'&&k===' '?start():pause()}if(k==='r')restart();if(k==='n')next();if(k==='m')mute()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
 addEventListener('blur',()=>{if(state==='play')pause()});
 let last=0,acc=0,shown='';
