@@ -86,11 +86,12 @@ function draw(){const bg=g.createLinearGradient(0,0,0,800);bg.addColorStop(0,'#2
  else{g.fillStyle='#07051bcc';g.fillRect(0,250,600,260);
   const h={ready:`Level ${lv+1}: ${L.name}`,pause:'Paused',win:'Level complete',lose:'Game over',victory:'Tower mastered!'}[state];
   text(h,320,40,state==='lose'?'#ff7aa8':'#7df9d0');
-  const sub={ready:['Press Start',...L.tips],pause:['Press Pause again to resume'],win:[`Level score ${score}`,'Press Next level'],lose:[msg,'Press Restart level'],victory:[`Final score ${total}`,'All three levels cleared','Press Start to play again']}[state];
+  const sub={ready:['Press Start',...L.tips],pause:['Press Pause again to resume'],win:[`Level score ${score}`,'Press Next level'],lose:[msg,'Press Restart level'],victory:[`Final score ${total}`,`All ${LEVELS.length} levels cleared`,'Press Start to play again']}[state];
   sub.forEach((s,i)=>text(s,370+i*34))}}
 function ui(){$('hud').textContent='';for(const s of[`Level ${lv+1}/${LEVELS.length}`,`Platform ${sel+1}`,`Reach ${dist}`,`Force ${forces}/${L.forces}`,`${L.time?'Time left':'Time'} ${Math.ceil(clock)} s`,`Score ${total}`,`Level best ${levelBest[lv]}`,`Best ${best}`]){const e=document.createElement('span');e.textContent=s;$('hud').appendChild(e)}
  $('start').disabled=!(state==='ready'||state==='victory');$('pause').disabled=!(state==='play'||state==='pause');$('next').disabled=state!=='win';
- $('level-select').disabled=state==='play'||state==='pause';$('pause').textContent=state==='pause'?'Resume':'Pause';$('mute').textContent=muted?'Sound off':'Sound on';$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Light theme':'Dark theme'}
+ const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ $('level-select').disabled=state==='play'||state==='pause';$('pause').textContent=state==='pause'?'Resume':'Pause';$('mute').textContent=muted?'Sound off':'Sound on';$('theme').textContent=dark?'Light theme':'Dark theme'}
 function start(){if(state==='victory'){total=0;load(0)}if(state==='ready'){state='play';$('announcer').textContent=`Level ${lv+1} started.`;beep(520);ui()}}
 function pause(){if(state==='play'){state='pause';$('announcer').textContent='Game paused.'}else if(state==='pause'){state='play';$('announcer').textContent='Game resumed.'}ui()}
 function restart(){if(state==='win'||state==='victory')total-=score;load(lv);start()}
@@ -112,8 +113,9 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingC
  let best=null;L.plats.forEach((p,i)=>{const c=Math.cos(p.a),n=Math.sin(p.a),s=(x-p.x)*c+(y-p.y)*n,o=Math.abs((y-p.y)*c-(x-p.x)*n);
   if(Math.abs(s)<=p.h+20&&o<50&&(!best||o<best.o))best={i,s,o}});
  if(best)push(best.i,best.s)});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '||k.startsWith('arrow'))e.preventDefault();if(e.repeat)return;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.repeat)return;
  if(e.target.closest?.('button,input,textarea,select,[contenteditable="true"]'))return;
+ if(k===' '||k.startsWith('arrow'))e.preventDefault();
  if('123'.includes(k)&&L.plats[k-1]){sel=k-1;$('announcer').textContent=`Platform ${sel+1} selected.`;ui()}
  if(k==='arrowleft'||k==='a')push(sel,-dist);if(k==='arrowright'||k==='d')push(sel,dist);
  if(k==='arrowup'||k==='w'){dist=Math.min(170,dist+20);ui()}if(k==='arrowdown'||k==='s'){dist=Math.max(20,dist-20);ui()}
