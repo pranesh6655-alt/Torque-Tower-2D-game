@@ -6,5 +6,8 @@ main{max-width:600px;margin:auto;padding:8px}h1{font-size:22px;margin:2px}
 #hud,#bar{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:6px 0;font-weight:700}
 button{font:inherit;min-height:42px;padding:6px 14px;border:2px solid #7c5cff;border-radius:10px;background:var(--btn);color:var(--ink)}
 button:disabled{opacity:.4}
+button:hover:not(:disabled){background:#ece8ff}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
 canvas{display:block;margin:auto;width:min(100%,calc((100vh - 190px)*.75));min-width:min(100%,300px);aspect-ratio:3/4;touch-action:none;border-radius:14px}
 p{margin:4px}
