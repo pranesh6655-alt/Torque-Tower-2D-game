@@ -89,6 +89,7 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingC
   if(Math.abs(s)<=p.h+20&&o<50&&(!best||o<best.o))best={i,s,o}});
  if(best)push(best.i,best.s)});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k===' '||k.startsWith('arrow'))e.preventDefault();if(e.repeat)return;
+ if(e.target.closest?.('button,input,textarea,select,[contenteditable="true"]'))return;
  if('123'.includes(k)&&L.plats[k-1])sel=k-1;
  if(k==='arrowleft'||k==='a')push(sel,-dist);if(k==='arrowright'||k==='d')push(sel,dist);
  if(k==='arrowup'||k==='w')dist=Math.min(170,dist+20);if(k==='arrowdown'||k==='s')dist=Math.max(20,dist-20);
