@@ -14,7 +14,11 @@ const LEVELS=[
   tips:['The switch opens the gate for only 12 seconds.','Dodge the sliding orb.']},
  {name:'Switchback',forces:12,time:0,ball:[90,95],goal:[510,745],plats:[P(210,200,150),P(405,405,150),P(190,610,150)],
   walls:[[0,350,115,350],[485,555,600,555]],
-  tips:['Use all three platforms to cross the tower.','A short push can be safer than a long one.']}
+  tips:['Use all three platforms to cross the tower.','A short push can be safer than a long one.']},
+ {name:'Skyline Sprint',forces:16,time:75,ball:[510,90],goal:[80,745],plats:[P(390,190,150),P(190,390,150),P(390,590,150)],
+  walls:[[0,300,105,300],[495,500,600,500]],gate:[80,690,180,690],sw:{p:1,s:-95,hold:8},
+  mover:{x:300,y:490,amp:115,r:16},
+  tips:['The lower gate stays open for eight seconds.','Touch the switch, then move quickly.']}
 ];
 let lv=0,L,ball,state='ready',forces,clock,gateT,score=0,total=0,best=0,sel=0,dist=100,t=0,rest=0,msg='',muted=false,ac,marks=[];
 try{muted=localStorage.getItem('torqueTowerMuted')==='true'}catch(error){console.warn('Could not load sound preference:',error)}
