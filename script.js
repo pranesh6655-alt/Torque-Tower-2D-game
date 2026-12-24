@@ -75,7 +75,7 @@ function draw(){const bg=g.createLinearGradient(0,0,0,800);bg.addColorStop(0,'#2
   text(h,320,40,state==='lose'?'#ff7aa8':'#7df9d0');
   const sub={ready:['Press Start',...L.tips],pause:['Press Pause again to resume'],win:[`Level score ${score}`,'Press Next level'],lose:[msg,'Press Restart level'],victory:[`Final score ${total}`,'All three levels cleared','Press Start to play again']}[state];
   sub.forEach((s,i)=>text(s,370+i*34))}}
-function ui(){$('hud').textContent='';for(const s of[`Level ${lv+1}/3`,`Force ${forces}/${L.forces}`,`${L.time?'Time left':'Time'} ${Math.ceil(clock)} s`,`Score ${total}`]){const e=document.createElement('span');e.textContent=s;$('hud').appendChild(e)}
+function ui(){$('hud').textContent='';for(const s of[`Level ${lv+1}/${LEVELS.length}`,`Platform ${sel+1}`,`Force ${forces}/${L.forces}`,`${L.time?'Time left':'Time'} ${Math.ceil(clock)} s`,`Score ${total}`]){const e=document.createElement('span');e.textContent=s;$('hud').appendChild(e)}
  $('start').disabled=!(state==='ready'||state==='victory');$('pause').disabled=!(state==='play'||state==='pause');$('next').disabled=state!=='win';
  $('pause').textContent=state==='pause'?'Resume':'Pause';$('mute').textContent=muted?'Sound off':'Sound on'}
 function start(){if(state==='victory'){total=0;load(0)}if(state==='ready'){state='play';beep(520);ui()}}
