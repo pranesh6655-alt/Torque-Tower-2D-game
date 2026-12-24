@@ -18,8 +18,9 @@ function beep(f,d=.1,type='sine'){if(muted)return;try{ac=ac||new (window.AudioCo
  const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.12,ac.currentTime);
  v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function load(i){lv=i;L=LEVELS[i];L.plats.forEach(p=>{p.a=0;p.w=0});ball={x:L.ball[0],y:L.ball[1],vx:0,vy:0,r:14};
- forces=L.forces;clock=L.time;gateT=0;sel=0;t=0;rest=0;marks=[];state='ready';ui()}
+ forces=L.forces;clock=L.time;gateT=0;sel=0;t=0;rest=0;marks=[];state='ready';$('announcer').textContent=`Level ${i+1}: ${L.name}. Ready.`;ui()}
 function end(s,m){state=s;msg=m;
+ $('announcer').textContent=m;
  if(s==='win'){score=1000+forces*100+Math.round(Math.max(0,60-(L.time?L.time-clock:clock)))*10;total+=score;if(lv===2)state='victory';beep(660,.15);setTimeout(()=>beep(990,.3),140)}
  else beep(110,.4,'sawtooth');ui()}
 function push(i,s){const p=L.plats[i];if(state!=='play'||!p)return false;
@@ -78,8 +79,8 @@ function draw(){const bg=g.createLinearGradient(0,0,0,800);bg.addColorStop(0,'#2
 function ui(){$('hud').textContent='';for(const s of[`Level ${lv+1}/${LEVELS.length}`,`Platform ${sel+1}`,`Force ${forces}/${L.forces}`,`${L.time?'Time left':'Time'} ${Math.ceil(clock)} s`,`Score ${total}`]){const e=document.createElement('span');e.textContent=s;$('hud').appendChild(e)}
  $('start').disabled=!(state==='ready'||state==='victory');$('pause').disabled=!(state==='play'||state==='pause');$('next').disabled=state!=='win';
  $('pause').textContent=state==='pause'?'Resume':'Pause';$('mute').textContent=muted?'Sound off':'Sound on'}
-function start(){if(state==='victory'){total=0;load(0)}if(state==='ready'){state='play';beep(520);ui()}}
-function pause(){if(state==='play')state='pause';else if(state==='pause')state='play';ui()}
+function start(){if(state==='victory'){total=0;load(0)}if(state==='ready'){state='play';$('announcer').textContent=`Level ${lv+1} started.`;beep(520);ui()}}
+function pause(){if(state==='play'){state='pause';$('announcer').textContent='Game paused.'}else if(state==='pause'){state='play';$('announcer').textContent='Game resumed.'}ui()}
 function restart(){if(state==='win'||state==='victory')total-=score;load(lv);start()}
 function next(){if(state==='win'){load(lv+1);start()}}
 function mute(){muted=!muted;ui()}
